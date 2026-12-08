@@ -1,0 +1,274 @@
+/* =========================================================
+   LearnHub LMS - style.css
+   Shared by: index, dashboard, course-details, course-form
+   ========================================================= */
+
+/* ---------- 1. Colours (change the theme here) ---------- */
+:root {
+  --paper: #f5f8f6;      /* page background */
+  --ink: #16241e;        /* main text */
+  --muted: #55655d;      /* secondary text */
+  --green: #0b6b4f;      /* brand colour */
+  --green-dark: #074d39; /* hover state */
+  --green-tint: #e3efe9; /* tags, success message */
+  --gold: #e0a82e;       /* progress bars, focus ring */
+  --line: #d3ddd8;       /* borders */
+  --white: #ffffff;
+  --danger: #b3261e;
+  --danger-tint: #fbe4e2;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, .brand {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+}
+
+a { color: var(--green); }
+p { margin-top: 0; }
+small { color: var(--muted); }
+
+/* Visible keyboard focus on everything clickable */
+a:focus-visible, button:focus-visible,
+input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Header and navigation ---------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--green);
+  color: var(--white);
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+nav a, nav button {
+  background: none;
+  border: 0;
+  color: var(--white);
+  font: inherit;
+  text-decoration: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+nav a:hover, nav button:hover { background: rgba(255, 255, 255, 0.18); }
+
+#who { padding: 0 0.5rem; opacity: 0.85; } /* logged-in username */
+
+/* ---------- 4. Page layout ---------- */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Two columns that stack on small screens (login + register) */
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Responsive card grid (dashboard) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* ---------- 5. Forms ---------- */
+form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+form h2 { margin-top: 0; }
+
+label {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-weight: 600;
+}
+
+input, textarea {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+}
+
+/* Inline forms: search bar, add-material form */
+form.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+form.row input { flex: 1 1 180px; margin: 0; }
+
+/* ---------- 6. Buttons ---------- */
+button.primary, a.button {
+  display: inline-block;
+  background: var(--green);
+  color: var(--white);
+  border: 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.primary:hover, a.button:hover { background: var(--green-dark); }
+
+button.danger {
+  background: none;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.danger:hover { background: var(--danger-tint); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+/* ---------- 7. Dashboard: tabs and course cards ---------- */
+.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+
+.tab {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--green);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.card h3 { margin: 0; }
+.card p { margin: 0; flex: 1; } /* pushes the button to the bottom */
+
+.tag {
+  align-self: flex-start;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  font-size: 0.85rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 99px;
+}
+
+/* ---------- 8. Progress bar ---------- */
+.bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+/* ---------- 9. Course details: materials list ---------- */
+.materials { list-style: none; padding: 0; }
+
+.materials li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.materials li.done a { text-decoration: line-through; color: var(--muted); }
+
+/* ---------- 10. Messages and helpers ---------- */
+#message {
+  margin: 0;
+  padding: 0.7rem 1.5rem;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+#message.error { background: var(--danger-tint); color: var(--danger); }
+
+.empty { color: var(--muted); margin-top: 1rem; }
+
+[hidden] { display: none !important; } /* makes the hidden attribute always win */
+
+/* ---------- 11. Small screens ---------- */
+@media (max-width: 600px) {
+  header { padding: 0.75rem 1rem; }
+  main { padding: 1rem; }
+  .materials li { flex-direction: column; align-items: flex-start; }
+}
